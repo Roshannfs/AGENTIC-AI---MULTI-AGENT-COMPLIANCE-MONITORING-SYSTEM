@@ -1,0 +1,52 @@
+{
+  "wash_trading": {
+    "time_window_seconds": 30,
+    "min_matching_price_similarity": 0.999
+  },
+  "spoofing": {
+    "time_window_seconds": 10,
+    "cancel_rate_threshold": 0.8,
+    "large_order_multiplier": 5
+  },
+  "high_frequency_limits": {
+    "max_trades_per_minute": 100,
+    "burst_threshold_seconds": 5
+  },
+  "comms_lexicon": {
+    "prohibited_phrases": [
+      "inside info",
+      "insider trading",
+      "off the record",
+      "delete this",
+      "keep this quiet",
+      "guaranteed profit",
+      "don't tell compliance",
+      "manipulate the close",
+      "front run",
+      "dump the stock",
+      "pre-arranged trade",
+      "kickback"
+    ],
+    "sentiment": {
+      "unusual_sentiment_deviation": 2.5
+    }
+  },
+  "escalation_sla": {
+    "CRITICAL": {
+      "response_time_seconds": 900,
+      "channels": ["SMS", "PAGER", "EMAIL"]
+    },
+    "HIGH": {
+      "response_time_seconds": 3600,
+      "channels": ["PAGER", "EMAIL"]
+    },
+    "MEDIUM": {
+      "response_time_seconds": 28800,
+      "channels": ["EMAIL"]
+    },
+    "LOW": {
+      "response_time_seconds": 86400,
+      "channels": ["EMAIL"]
+    }
+  }
+}
