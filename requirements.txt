@@ -3,3 +3,4 @@ cryptography>=41.0
 rich>=13.0
 pytest>=7.0
 pytest-asyncio>=0.21
+pandas>=2.0

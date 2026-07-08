@@ -74,9 +74,11 @@ class TransactionMonitor:
         return json.dumps(alert_payload, indent=2)
 
 # --- RUNNING THE PIPELINE ---
-tm_agent = TransactionMonitor()
-alert = tm_agent.analyze_window(mock_data_stream)
+if __name__ == "__main__":
+    from data_sim.trade_simulator import mock_data_stream
+    tm_agent = TransactionMonitor()
+    alert = tm_agent.analyze_window(mock_data_stream)
 
-if alert:
-    print("\n--- TRANSACTION MONITOR ALERT TRIGGERED ---")
-    print(alert)
+    if alert:
+        print("\n--- TRANSACTION MONITOR ALERT TRIGGERED ---")
+        print(alert)
